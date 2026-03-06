@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   Theme Variables
+   ======================================== */
+:root {
+  /* Colors */
+  --color-bg-primary: #0F0F1A;
+  --color-bg-secondary: #1A1A2E;
+  --color-cyan: #00C8FF;
+  --color-cyan-dark: #0099CC;
+  --color-green: #4ADE80;
+  --color-orange: #FF6B35;
+  --color-red: #EF4444;
+  --color-yellow: #FBBF24;
+
+  /* Surfaces (glass panels, overlays) - more transparent */
+  --surface-bg: rgba(0, 0, 0, 0.4);
+  --surface-bg-strong: rgba(0, 0, 0, 0.5);
+  --surface-border: rgba(255, 255, 255, 0.08);
+  --surface-blur: 20px;
+  --surface-radius: 12px;
+
+  /* Text */
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --text-icon: rgba(255, 255, 255, 0.7);
+
+  /* Shadows / Glows - more subtle */
+  --glow-cyan: 0 0 15px rgba(0, 200, 255, 0.2);
+  --glow-green: 0 0 15px rgba(74, 222, 128, 0.2);
+
+  /* Scrollbar - subtle white */
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.15);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.25);
+}
+
+/* ========================================
+   Base Styles
+   ======================================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg-primary);
+  color: #FFFFFF;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========================================
+   Custom Scrollbar
+   ======================================== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ========================================
+   Component Classes
+   ======================================== */
+@layer components {
+  .glass-panel {
+    background: var(--surface-bg);
+    backdrop-filter: blur(var(--surface-blur));
+    -webkit-backdrop-filter: blur(var(--surface-blur));
+    border: 1px solid var(--surface-border);
+    border-radius: var(--surface-radius);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  .glow-green {
+    box-shadow: var(--glow-green);
+  }
+}
+
+/* ========================================
+   Voice Wave Animation
+   ======================================== */
+.voice-wave {
+  animation: voice-wave 1s ease-in-out infinite;
+}
+
+@keyframes voice-wave {
+  0%, 100% { transform: scaleY(0.5); }
+  50% { transform: scaleY(1); }
+}
+
+.voice-wave:nth-child(2) { animation-delay: 0.1s; }
+.voice-wave:nth-child(3) { animation-delay: 0.2s; }
+
+/* ========================================
+   ArcGIS Overrides
+   ======================================== */
+.esri-view {
+  background-color: var(--color-bg-primary) !important;
+}
+
+.esri-attribution {
+  display: none !important;
+}
+
+/* Legend & Expand - aligned to glass-panel theme */
+.esri-legend {
+  background: var(--surface-bg-strong) !important;
+  border: 1px solid var(--surface-border) !important;
+  border-radius: var(--surface-radius) !important;
+  backdrop-filter: blur(var(--surface-blur));
+  color: var(--text-secondary) !important;
+}
+
+.esri-legend__layer-caption {
+  color: var(--text-primary) !important;
+  font-weight: 500 !important;
+}
+
+.esri-legend__layer-cell--info {
+  color: var(--text-secondary) !important;
+}
+
+.esri-legend__layer-body {
+  color: var(--text-secondary) !important;
+}
+
+.esri-legend__layer-cell--symbols {
+  color: var(--text-secondary) !important;
+}
+
+.esri-legend__service {
+  border-top-color: var(--surface-border) !important;
+}
+
+.esri-expand__icon {
+  color: var(--text-icon) !important;
+}
+
+.esri-expand__container {
+  background: var(--surface-bg) !important;
+  border-radius: var(--surface-radius) !important;
+}
+
+.esri-widget {
+  background-color: transparent !important;
+  color: var(--text-secondary) !important;
+}
+
+.esri-widget__heading {
+  color: var(--text-primary) !important;
+}

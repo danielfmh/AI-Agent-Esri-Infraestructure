@@ -1,0 +1,20 @@
+FROM node:20-slim
+
+WORKDIR /app
+
+# Corporate SSL proxy: disable strict-ssl so npm can reach the registry
+RUN npm config set strict-ssl false
+
+# Install dependencies (baked into the image, never overwritten by bind mounts)
+COPY package*.json ./
+RUN npm install --legacy-peer-deps
+
+# Verify vite binary exists — fails the build early if install didn't work
+RUN test -f node_modules/.bin/vite || (echo "ERROR: vite not found in node_modules/.bin" && exit 1)
+
+# Copy everything else (node_modules excluded via .dockerignore)
+COPY . .
+
+EXPOSE 5173
+
+CMD ["npm", "run", "dev"]

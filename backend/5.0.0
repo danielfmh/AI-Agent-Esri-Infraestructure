@@ -1,0 +1,9 @@
+Collecting redis[hiredis]
+  Downloading redis-7.1.1-py3-none-any.whl.metadata (12 kB)
+Collecting hiredis>=3.2.0 (from redis[hiredis])
+  Downloading hiredis-3.3.0-cp311-cp311-win_amd64.whl.metadata (7.7 kB)
+Downloading redis-7.1.1-py3-none-any.whl (356 kB)
+Downloading hiredis-3.3.0-cp311-cp311-win_amd64.whl (22 kB)
+Installing collected packages: redis, hiredis
+
+Successfully installed hiredis-3.3.0 redis-7.1.1
